@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DJEFF MERZIER — Quantum Soul Codex</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@300;400&family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --void: #03040a;
+    --deep: #07091a;
+    --panel: rgba(10, 12, 30, 0.7);
+    --gold: #c9a84c;
+    --gold-dim: rgba(201, 168, 76, 0.15);
+    --gold-glow: rgba(201, 168, 76, 0.4);
+    --violet: #7b5ea7;
+    --violet-dim: rgba(123, 94, 167, 0.15);
+    --violet-glow: rgba(123, 94, 167, 0.5);
+    --silver: #a8b4cc;
+    --white: #e8ecf4;
+    --master: #e2c97e;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--void);
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* ── AMBIENT BACKGROUND ── */
+  .cosmos {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.18;
+    animation: drift 20s ease-in-out infinite alternate;
+  }
+  .orb-1 { width: 600px; height: 600px; background: var(--violet); top: -200px; left: -150px; animation-duration: 25s; }
+  .orb-2 { width: 500px; height: 500px; background: var(--gold); bottom: -100px; right: -100px; animation-duration: 30s; animation-delay: -10s; }
+  .orb-3 { width: 300px; height: 300px; background: #3a6ea8; top: 40%; left: 50%; animation-duration: 20s; animation-delay: -5s; }
+
+  @keyframes drift {
+    from { transform: translate(0, 0) scale(1); }
+    to   { transform: translate(40px, 30px) scale(1.1); }
+  }
+
+  /* Stars */
+  .stars { position: absolute; inset: 0; }
+  .star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle var(--d, 3s) ease-in-out infinite alternate;
+    opacity: var(--o, 0.4);
+  }
+  @keyframes twinkle {
+    from { opacity: var(--o, 0.4); transform: scale(1); }
+    to   { opacity: 0.1; transform: scale(0.5); }
+  }
+
+  /* Scanlines */
+  .scanlines {
+    position: fixed;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0,0,0,0.03) 2px,
+      rgba(0,0,0,0.03) 4px
+    );
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* ── LAYOUT ── */
+  .content {
+    position: relative;
+    z-index: 2;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 24px 80px;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    text-align: center;
+    padding: 80px 0 60px;
+    position: relative;
+  }
+
+  .sigil {
+    width: 100px;
+    height: 100px;
+    margin: 0 auto 32px;
+    position: relative;
+  }
+
+  .sigil-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 1px solid;
+    animation: spin var(--s, 8s) linear infinite;
+  }
+  .sigil-ring-1 { border-color: rgba(201,168,76,0.6); --s: 12s; }
+  .sigil-ring-2 { inset: 8px; border-color: rgba(123,94,167,0.5); --s: 8s; animation-direction: reverse; }
+  .sigil-ring-3 { inset: 18px; border-color: rgba(201,168,76,0.3); --s: 20s; }
+
+  .sigil-core {
+    position: absolute;
+    inset: 28px;
+    background: radial-gradient(circle, rgba(201,168,76,0.3), rgba(123,94,167,0.2));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cinzel', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--gold);
+    text-shadow: 0 0 20px var(--gold-glow);
+  }
+
+  @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+  .hero-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.4em;
+    color: var(--gold);
+    text-transform: uppercase;
+    opacity: 0.7;
+    margin-bottom: 16px;
+  }
+
+  .hero-name {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(28px, 6vw, 52px);
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    background: linear-gradient(135deg, var(--gold) 0%, #fff 50%, var(--violet) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.1;
+    margin-bottom: 8px;
+  }
+
+  .hero-sub {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(11px, 2.5vw, 15px);
+    letter-spacing: 0.25em;
+    color: var(--silver);
+    opacity: 0.8;
+    margin-bottom: 24px;
+  }
+
+  .hero-dob {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--gold);
+    opacity: 0.6;
+    letter-spacing: 0.2em;
+  }
+
+  .hero-divider {
+    width: 120px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 32px auto 0;
+  }
+
+  /* ── MASTER BADGE ── */
+  .master-banner {
+    background: linear-gradient(135deg, rgba(201,168,76,0.08), rgba(123,94,167,0.08));
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 12px;
+    padding: 20px 28px;
+    text-align: center;
+    margin-bottom: 48px;
+    position: relative;
+    overflow: hidden;
+  }
+  .master-banner::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(201,168,76,0.05), transparent);
+    animation: shimmer 4s ease-in-out infinite;
+  }
+  @keyframes shimmer {
+    0%, 100% { transform: translateX(-100%); }
+    50% { transform: translateX(100%); }
+  }
+  .master-banner-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.4em;
+    color: var(--gold);
+    opacity: 0.6;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .master-banner-text {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(13px, 3vw, 18px);
+    color: var(--master);
+    font-weight: 600;
+    line-height: 1.5;
+  }
+
+  /* ── SECTION HEADERS ── */
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+    margin-top: 56px;
+  }
+  .section-header-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(201,168,76,0.3), transparent);
+  }
+  .section-header-line.right {
+    background: linear-gradient(90deg, transparent, rgba(201,168,76,0.3));
+  }
+  .section-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  /* ── CODEX CARDS ── */
+  .codex-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  @media (max-width: 600px) { .codex-grid { grid-template-columns: 1fr; } }
+
+  .codex-card {
+    background: var(--panel);
+    backdrop-filter: blur(20px);
+    border-radius: 16px;
+    padding: 28px 24px;
+    border: 1px solid rgba(255,255,255,0.06);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+  }
+  .codex-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(201,168,76,0.2);
+  }
+  .codex-card::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold-glow), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .codex-card:hover::after { opacity: 1; }
+
+  .codex-card.master {
+    border-color: rgba(201,168,76,0.25);
+    background: linear-gradient(135deg, rgba(201,168,76,0.05), rgba(10,12,30,0.8));
+  }
+  .codex-card.master::after { opacity: 0.5; }
+
+  .card-number-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 20px;
+    font-weight: 900;
+    margin-bottom: 16px;
+    position: relative;
+  }
+  .badge-gold {
+    background: rgba(201,168,76,0.1);
+    border: 1px solid rgba(201,168,76,0.4);
+    color: var(--gold);
+    box-shadow: 0 0 20px rgba(201,168,76,0.2);
+  }
+  .badge-violet {
+    background: rgba(123,94,167,0.1);
+    border: 1px solid rgba(123,94,167,0.4);
+    color: #b89fd4;
+    box-shadow: 0 0 20px rgba(123,94,167,0.2);
+  }
+  .badge-silver {
+    background: rgba(168,180,204,0.1);
+    border: 1px solid rgba(168,180,204,0.3);
+    color: var(--silver);
+  }
+
+  .master-tag {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    background: var(--gold);
+    color: var(--void);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 7px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    padding: 2px 5px;
+    border-radius: 4px;
+  }
+
+  .card-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.35em;
+    color: var(--gold);
+    opacity: 0.6;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .card-name {
+    font-family: 'Cinzel', serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 10px;
+    line-height: 1.3;
+  }
+  .card-desc {
+    font-size: 12px;
+    color: var(--silver);
+    line-height: 1.7;
+    opacity: 0.8;
+  }
+  .card-shadow {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255,255,255,0.05);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: rgba(168,180,204,0.5);
+    letter-spacing: 0.05em;
+  }
+  .card-shadow span {
+    color: rgba(168,100,100,0.7);
+    margin-right: 6px;
+  }
+
+  /* ── PERSONAL YEAR SPECIAL CARD ── */
+  .year-card {
+    grid-column: 1 / -1;
+    background: linear-gradient(135deg, rgba(123,94,167,0.1), rgba(10,12,30,0.8));
+    border-color: rgba(123,94,167,0.25);
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 24px;
+    align-items: center;
+  }
+  @media (max-width: 500px) { .year-card { grid-template-columns: 1fr; } }
+
+  .year-number-display {
+    text-align: center;
+  }
+  .year-big {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 72px;
+    font-weight: 900;
+    color: var(--violet);
+    line-height: 1;
+    text-shadow: 0 0 40px rgba(123,94,167,0.6);
+    opacity: 0.9;
+  }
+  .year-label-below {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    color: var(--silver);
+    opacity: 0.5;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  /* ── SUMMARY CODEX TABLE ── */
+  .codex-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 8px;
+  }
+  .codex-table tr {
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    transition: background 0.2s;
+  }
+  .codex-table tr:hover { background: rgba(201,168,76,0.03); }
+  .codex-table td {
+    padding: 14px 16px;
+    font-size: 13px;
+    vertical-align: middle;
+  }
+  .col-seal {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--gold);
+    opacity: 0.6;
+    letter-spacing: 0.1em;
+    width: 140px;
+  }
+  .col-num {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--gold);
+    width: 60px;
+    text-shadow: 0 0 15px var(--gold-glow);
+  }
+  .col-num.master-num { color: var(--master); }
+  .col-freq {
+    font-family: 'Cinzel', serif;
+    color: var(--white);
+    font-size: 13px;
+  }
+
+  /* ── 9-YEAR TIMELINE ── */
+  .timeline-wrap {
+    position: relative;
+    padding: 20px 0 8px;
+  }
+  .timeline-track {
+    position: absolute;
+    left: 28px;
+    top: 28px;
+    bottom: 28px;
+    width: 1px;
+    background: linear-gradient(180deg, var(--gold), var(--violet), var(--gold-dim));
+    opacity: 0.4;
+  }
+  .timeline-row {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    gap: 18px;
+    position: relative;
+    padding: 14px 0;
+    align-items: flex-start;
+  }
+  .timeline-row.current .timeline-node {
+    background: var(--gold);
+    color: var(--void);
+    box-shadow: 0 0 0 4px rgba(201,168,76,0.15), 0 0 25px var(--gold-glow);
+  }
+  .timeline-row.current .timeline-card {
+    border-color: rgba(201,168,76,0.4);
+    background: linear-gradient(135deg, rgba(201,168,76,0.08), rgba(10,12,30,0.6));
+  }
+  .timeline-row.reset .timeline-node {
+    border-color: var(--violet);
+    color: #b89fd4;
+    box-shadow: 0 0 20px rgba(123,94,167,0.3);
+  }
+  .timeline-node {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    border: 1px solid rgba(201,168,76,0.35);
+    background: var(--deep);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 20px;
+    font-weight: 900;
+    color: var(--gold);
+    position: relative;
+    z-index: 2;
+    flex-shrink: 0;
+  }
+  .timeline-card {
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 12px;
+    padding: 14px 18px;
+  }
+  .timeline-year {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    opacity: 0.7;
+    margin-bottom: 4px;
+  }
+  .timeline-now-tag {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--void);
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    padding: 1px 6px;
+    border-radius: 4px;
+    margin-left: 8px;
+    vertical-align: middle;
+  }
+  .timeline-theme-title {
+    font-family: 'Cinzel', serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+  .timeline-theme-desc {
+    font-size: 12px;
+    color: var(--silver);
+    opacity: 0.75;
+    line-height: 1.6;
+  }
+  .timeline-flag {
+    margin-top: 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9.5px;
+    letter-spacing: 0.05em;
+    color: var(--master);
+    background: rgba(201,168,76,0.08);
+    border: 1px solid rgba(201,168,76,0.2);
+    padding: 3px 9px;
+    border-radius: 100px;
+  }
+
+  /* ── SOUL PARAGRAPH ── */
+  .soul-paragraph {
+    background: var(--panel);
+    backdrop-filter: blur(20px);
+    border-radius: 16px;
+    border: 1px solid rgba(201,168,76,0.15);
+    padding: 32px 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .soul-paragraph::before {
+    content: '✦';
+    position: absolute;
+    top: 20px;
+    left: 24px;
+    font-size: 11px;
+    color: var(--gold);
+    opacity: 0.4;
+  }
+  .soul-paragraph::after {
+    content: '✦';
+    position: absolute;
+    bottom: 20px;
+    right: 24px;
+    font-size: 11px;
+    color: var(--gold);
+    opacity: 0.4;
+  }
+  .soul-text {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(13px, 2.5vw, 15px);
+    line-height: 1.9;
+    color: var(--silver);
+    text-align: center;
+    font-style: italic;
+  }
+  .soul-text strong {
+    color: var(--master);
+    font-style: normal;
+  }
+
+  /* ── MASTER NUMBER DOMINANCE ── */
+  .trinity-row {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin: 12px 0;
+    flex-wrap: wrap;
+  }
+  .trinity-pill {
+    background: rgba(201,168,76,0.08);
+    border: 1px solid rgba(201,168,76,0.25);
+    border-radius: 100px;
+    padding: 10px 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .trinity-n {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--gold);
+    text-shadow: 0 0 15px var(--gold-glow);
+  }
+  .trinity-info {
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    color: var(--silver);
+    opacity: 0.7;
+    line-height: 1.4;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    text-align: center;
+    margin-top: 64px;
+    padding-top: 32px;
+    border-top: 1px solid rgba(255,255,255,0.05);
+  }
+  .footer-glyph {
+    font-family: 'Cinzel', serif;
+    font-size: 13px;
+    color: var(--gold);
+    opacity: 0.4;
+    letter-spacing: 0.3em;
+    margin-bottom: 8px;
+  }
+  .footer-date {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--silver);
+    opacity: 0.3;
+    letter-spacing: 0.2em;
+  }
+
+  /* ── FADE IN ── */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 0.8s ease forwards;
+  }
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .delay-1 { animation-delay: 0.1s; }
+  .delay-2 { animation-delay: 0.25s; }
+  .delay-3 { animation-delay: 0.4s; }
+  .delay-4 { animation-delay: 0.55s; }
+  .delay-5 { animation-delay: 0.7s; }
+  .delay-6 { animation-delay: 0.85s; }
+  .delay-7 { animation-delay: 1.0s; }
+  .delay-8 { animation-delay: 1.15s; }
+</style>
+</head>
+<body>
+
+<!-- AMBIENT -->
+<div class="cosmos">
+  <div class="stars" id="stars"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+</div>
+<div class="scanlines"></div>
+
+<div class="content">
+
+  <!-- HERO -->
+  <div class="hero fade-in delay-1">
+    <div class="sigil">
+      <div class="sigil-ring sigil-ring-1"></div>
+      <div class="sigil-ring sigil-ring-2"></div>
+      <div class="sigil-ring sigil-ring-3"></div>
+      <div class="sigil-core">∞</div>
+    </div>
+    <div class="hero-eyebrow">Quantum Soul Codex Blueprint</div>
+    <div class="hero-name">DJEFF MERZIER</div>
+    <div class="hero-sub">Master Number Dominant Chart</div>
+    <div class="hero-dob">11 · 19 · 1988</div>
+    <div class="hero-divider"></div>
+  </div>
+
+  <!-- MASTER BANNER -->
+  <div class="master-banner fade-in delay-2">
+    <div class="master-banner-label">Rare Configuration Detected</div>
+    <div class="master-banner-text">
+      Three Master Numbers across one chart — 11, 22, and 11 again.<br>
+      A soul that did not come here to live small.
+    </div>
+  </div>
+
+  <!-- MASTER TRINITY -->
+  <div class="section-header fade-in delay-2">
+    <div class="section-header-line"></div>
+    <div class="section-title">Master Number Trinity</div>
+    <div class="section-header-line right"></div>
+  </div>
+
+  <div class="trinity-row fade-in delay-3">
+    <div class="trinity-pill">
+      <div class="trinity-n">11</div>
+      <div class="trinity-info">Life Path<br>Foundation</div>
+    </div>
+    <div class="trinity-pill">
+      <div class="trinity-n">22</div>
+      <div class="trinity-info">Power Name<br>DJEFF</div>
+    </div>
+    <div class="trinity-pill">
+      <div class="trinity-n">11</div>
+      <div class="trinity-info">Personality<br>Outer Aura</div>
+    </div>
+  </div>
+
+  <!-- CORE SEALS -->
+  <div class="section-header fade-in delay-3">
+    <div class="section-header-line"></div>
+    <div class="section-title">The Eight Seals</div>
+    <div class="section-header-line right"></div>
+  </div>
+
+  <div class="codex-grid">
+
+    <!-- Life Path -->
+    <div class="codex-card master fade-in delay-3">
+      <div class="card-number-badge badge-gold" style="position:relative">
+        2
+        <span class="master-tag">/ 11</span>
+      </div>
+      <div class="card-label">Seal I — Life Path</div>
+      <div class="card-name">Intuitive Illuminator</div>
+      <div class="card-desc">The core mission of your soul's incarnation. You are the Diplomat — one who sees what others miss, feels the energy beneath the surface, and illuminates a path forward. The 11 beneath makes you a Lightworker operating at a frequency most cannot access.</div>
+      <div class="card-shadow"><span>△</span>Overthinking · Self-doubt</div>
+    </div>
+
+    <!-- Expression -->
+    <div class="codex-card master fade-in delay-3">
+      <div class="card-number-badge badge-gold" style="position:relative">
+        8
+        <span class="master-tag">/ 22</span>
+      </div>
+      <div class="card-label">Seal II — Expression</div>
+      <div class="card-name">Master Builder of Wealth</div>
+      <div class="card-desc">The gifts encoded in your name. The 8 is the infinity symbol standing upright — power, authority, material mastery. The 22 hidden inside DJEFF makes you a Master Architect of Reality: building what has never existed before.</div>
+      <div class="card-shadow"><span>△</span>Workaholism · Control</div>
+    </div>
+
+    <!-- Soul Urge -->
+    <div class="codex-card fade-in delay-4">
+      <div class="card-number-badge badge-violet">6</div>
+      <div class="card-label">Seal III — Soul Urge</div>
+      <div class="card-name">Family · Beauty · Legacy</div>
+      <div class="card-desc">What your soul secretly craves. Beneath the empire-building exterior, your deepest drive is protecting those you love. The cinematic aesthetics you require, the Japan trip for your siblings — this is your 6 speaking. The money is the vehicle. Love is the destination.</div>
+      <div class="card-shadow"><span>△</span>Over-sacrificing for others</div>
+    </div>
+
+    <!-- Personality -->
+    <div class="codex-card master fade-in delay-4">
+      <div class="card-number-badge badge-gold" style="position:relative">
+        11
+        <span class="master-tag">MASTER</span>
+      </div>
+      <div class="card-label">Seal IV — Personality</div>
+      <div class="card-name">Otherworldly Magnetism</div>
+      <div class="card-desc">How the world perceives you before you speak. You carry an aura others cannot name — quiet, electric, ancient. People sense depth they cannot access. Strangers bring you their secrets. You identify as antisocial. The 11 refuses invisibility anyway.</div>
+      <div class="card-shadow"><span>△</span>Feeling alien · Misunderstood</div>
+    </div>
+
+    <!-- Birthday -->
+    <div class="codex-card fade-in delay-5">
+      <div class="card-number-badge badge-silver">1</div>
+      <div class="card-label">Seal V — Birthday</div>
+      <div class="card-name">Pioneer · Original Thinker</div>
+      <div class="card-desc">A specific gift you arrived with fully formed. You were born with leadership encoded in your DNA — not the kind that seeks followers, but the kind that writes blueprints no one else thought to draw. You go first. Always have.</div>
+      <div class="card-shadow"><span>△</span>Isolation · Impatience</div>
+    </div>
+
+    <!-- Personal Year -->
+    <div class="codex-card year-card fade-in delay-5">
+      <div class="year-number-display">
+        <div class="year-big">4</div>
+        <div class="year-label-below">2026</div>
+      </div>
+      <div>
+        <div class="card-label">Seal VI — Personal Year</div>
+        <div class="card-name">Foundation · Discipline · Build</div>
+        <div class="card-desc">Your live cosmic frequency right now. The universe in a 4 year says: lay the infrastructure. Your $500/week DCA, your Vault architecture, your precision tracking — you are already in perfect alignment. Your 5 Year begins after your November birthday: freedom, expansion, breakthrough. But only if the 4 is built correctly.</div>
+        <div class="card-shadow"><span>△</span>Rigidity · Burnout</div>
+      </div>
+    </div>
+
+    <!-- Maturity -->
+    <div class="codex-card fade-in delay-6">
+      <div class="card-number-badge badge-gold">1</div>
+      <div class="card-label">Seal VII — Maturity</div>
+      <div class="card-name">Full Sovereignty</div>
+      <div class="card-desc">Who DJEFF becomes in his 40s and beyond. You were born a Pioneer (Birthday 1) and you mature into a Pioneer (Maturity 1). Full sovereign independence is not a phase — it is the alpha and omega of your entire incarnation. The FIRE number. The early retirement. All of it is your Maturity Number pulling you home.</div>
+      <div class="card-shadow"><span>✦</span>This is the destination</div>
+    </div>
+
+    <!-- Power Name -->
+    <div class="codex-card master fade-in delay-6">
+      <div class="card-number-badge badge-gold" style="position:relative">
+        22
+        <span class="master-tag">MASTER</span>
+      </div>
+      <div class="card-label">Seal VIII — Power Name</div>
+      <div class="card-name">Master Architect of Reality</div>
+      <div class="card-desc">DJEFF alone — pure 22 frequency, undiluted. The rarest number in all of numerology. Every tool you build, every system you architect, every vault you create: this is the 22 executing in real time. Not organizing data. Constructing reality itself.</div>
+      <div class="card-shadow"><span>△</span>The weight of limitless potential</div>
+    </div>
+
+  </div>
+
+  <!-- CODEX SUMMARY TABLE -->
+  <div class="section-header fade-in delay-6" style="margin-top:56px">
+    <div class="section-header-line"></div>
+    <div class="section-title">Complete Codex</div>
+    <div class="section-header-line right"></div>
+  </div>
+
+  <div class="codex-card fade-in delay-7" style="padding: 8px 0;">
+    <table class="codex-table">
+      <tr>
+        <td class="col-seal">Life Path</td>
+        <td class="col-num master-num">2/11</td>
+        <td class="col-freq">Intuitive Illuminator · Diplomat</td>
+      </tr>
+      <tr>
+        <td class="col-seal">Expression</td>
+        <td class="col-num master-num">8/22</td>
+        <td class="col-freq">Master Builder of Wealth & Legacy</td>
+      </tr>
+      <tr>
+        <td class="col-seal">Soul Urge</td>
+        <td class="col-num" style="color:#b89fd4">6</td>
+        <td class="col-freq">Love · Family · Beauty · Legacy</td>
+      </tr>
+      <tr>
+        <td class="col-seal">Personality</td>
+        <td class="col-num master-num">11</td>
+        <td class="col-freq">Otherworldly Magnetism · Ancient Wisdom</td>
+      </tr>
+      <tr>
+        <td class="col-seal">Birthday</td>
+        <td class="col-num" style="color:var(--silver)">1</td>
+        <td class="col-freq">Pioneer · Original Thinker</td>
+      </tr>
+      <tr>
+        <td class="col-seal">Personal Year</td>
+        <td class="col-num" style="color:#b89fd4">4</td>
+        <td class="col-freq">Foundation · Discipline · Build Now</td>
+      </tr>
+      <tr>
+        <td class="col-seal">Maturity</td>
+        <td class="col-num" style="color:var(--silver)">1</td>
+        <td class="col-freq">Full Sovereignty & Independence</td>
+      </tr>
+      <tr style="border-bottom:none">
+        <td class="col-seal">Power Name</td>
+        <td class="col-num master-num">22</td>
+        <td class="col-freq">Master Architect of Reality</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- 9-YEAR FORECAST TIMELINE -->
+  <div class="section-header fade-in delay-7" style="margin-top:56px">
+    <div class="section-header-line"></div>
+    <div class="section-title">Nine-Year Forecast</div>
+    <div class="section-header-line right"></div>
+  </div>
+
+  <div class="codex-card fade-in delay-7" style="padding: 24px 24px 8px;">
+    <div class="timeline-wrap">
+      <div class="timeline-track"></div>
+
+      <div class="timeline-row current">
+        <div class="timeline-node">4</div>
+        <div class="timeline-card">
+          <div class="timeline-year">2026<span class="timeline-now-tag">NOW</span></div>
+          <div class="timeline-theme-title">Foundation · Discipline · Build</div>
+          <div class="timeline-theme-desc">Heads down construction. DCA, Vault architecture, structure. The infrastructure phase the next five years stand on.</div>
+        </div>
+      </div>
+
+      <div class="timeline-row">
+        <div class="timeline-node">5</div>
+        <div class="timeline-card">
+          <div class="timeline-year">2027</div>
+          <div class="timeline-theme-title">Freedom · Movement · Change</div>
+          <div class="timeline-theme-desc">The release valve. Unexpected travel, opportunity, or disruption. Expansion if the 4 was built solid — chaos if it wasn't.</div>
+        </div>
+      </div>
+
+      <div class="timeline-row">
+        <div class="timeline-node">6</div>
+        <div class="timeline-card">
+          <div class="timeline-year">2028</div>
+          <div class="timeline-theme-title">Responsibility · Family · Home</div>
+          <div class="timeline-theme-desc">Love, relationships, and the people closest to you move to center stage. Mirrors your Soul Urge 6 directly.</div>
+        </div>
+      </div>
+
+      <div class="timeline-row">
+        <div class="timeline-node">7</div>
+        <div class="timeline-card">
+          <div class="timeline-year">2029</div>
+          <div class="timeline-theme-title">Introspection · Solitude</div>
+          <div class="timeline-theme-desc">A pullback from the noise. Inner work, research, recalibration before the next ascent.</div>
+        </div>
+      </div>
+
+      <div class="timeline-row">
+        <div class="timeline-node">8</div>
+        <div class="timeline-card">
+          <div class="timeline-year">2030</div>
+          <div class="timeline-theme-title">Power · Money · Harvest</div>
+          <div class="timeline-theme-desc">The collective 8 lines up with your own Expression Number 8/22. A personally amplified harvest year for material goals.</div>
+          <div class="timeline-flag">✦ Aligned with Expression Number</div>
+        </div>
+      </div>
+
+      <div class="timeline-row">
+        <div class="timeline-node">9</div>
+        <div class="timeline-card">
+          <div class="timeline-year">2031</div>
+          <div class="timeline-theme-title">Completion · Release</div>
+          <div class="timeline-theme-desc">Endings that clear space. Whatever has run its course closes here, deliberately, to make room for what's next.</div>
+        </div>
+      </div>
+
+      <div class="timeline-row reset">
+        <div class="timeline-node">1</div>
+        <div class="timeline-card">
+          <div class="timeline-year">2032</div>
+          <div class="timeline-theme-title">New Cycle Begins</div>
+          <div class="timeline-theme-desc">A fresh 9-year cycle opens. Pioneer energy returns — and it lands on your own Maturity Number 1. Full sovereignty arriving as a new chapter opens.</div>
+          <div class="timeline-flag">✦ Aligned with Maturity Number</div>
+        </div>
+      </div>
+
+      <div class="timeline-row">
+        <div class="timeline-node">2</div>
+        <div class="timeline-card">
+          <div class="timeline-year">2033</div>
+          <div class="timeline-theme-title">Patience · Partnership</div>
+          <div class="timeline-theme-desc">Slow, cooperative growth. Building alliances and depth rather than moving fast alone.</div>
+        </div>
+      </div>
+
+      <div class="timeline-row">
+        <div class="timeline-node">3</div>
+        <div class="timeline-card">
+          <div class="timeline-year">2034</div>
+          <div class="timeline-theme-title">Expression · Creativity</div>
+          <div class="timeline-theme-desc">Visibility, communication, joy. The cycle's lighter chapter — sharing what's been built.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SOUL PARAGRAPH -->
+  <div class="section-header fade-in delay-7" style="margin-top:56px">
+    <div class="section-header-line"></div>
+    <div class="section-title">The Codex Verdict</div>
+    <div class="section-header-line right"></div>
+  </div>
+
+  <div class="soul-paragraph fade-in delay-8">
+    <p class="soul-text">
+      DJEFF MERZIER is a <strong>Master Number Dominant soul</strong> — one of the rarest chart configurations in numerology — carrying <strong>11, 22, and 11</strong> across his core numbers. He is an <strong>Intuitive Pioneer</strong> who builds <strong>empires rooted in love</strong> and leaves behind <strong>systems that outlast him.</strong> His current life chapter is a sacred construction phase — disciplined, precise, and cosmically timed. His destiny is not wealth for its own sake but <strong>sovereignty</strong> — the freedom to build exactly what his soul envisions, on his own terms, for the people he loves. The money is the vehicle. <strong>The legacy is the destination.</strong>
+    </p>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer fade-in delay-8">
+    <div class="footer-glyph">✦ QUANTUM SOUL CODEX ✦</div>
+    <div class="footer-date">DJEFF MERZIER · 11.19.1988 · SEALED JUNE 2026</div>
+  </div>
+
+</div>
+
+<script>
+  // Generate stars
+  const starsEl = document.getElementById('stars');
+  for (let i = 0; i < 160; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    const size = Math.random() * 2 + 0.5;
+    s.style.cssText = `
+      width: ${size}px;
+      height: ${size}px;
+      top: ${Math.random() * 100}%;
+      left: ${Math.random() * 100}%;
+      --o: ${Math.random() * 0.5 + 0.1};
+      --d: ${Math.random() * 4 + 2}s;
+      animation-delay: ${Math.random() * 5}s;
+    `;
+    starsEl.appendChild(s);
+  }
+
+  // Scroll-triggered fade for cards
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.codex-card, .master-banner, .soul-paragraph, .trinity-pill, .timeline-row').forEach(el => {
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
